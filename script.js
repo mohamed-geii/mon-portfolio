@@ -69,18 +69,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // Ouvrir le projet mis en avant, même lorsque la liste est repliée.
-  const kart = document.getElementById('kart');
-  function openKart() {
+  // Ouvrir le projet demandé même si la liste est repliée.
+  const featuredProjects = new Map(['kart', 'sumo'].map(id => ['#' + id, document.getElementById(id)]));
+  function openFeaturedProject(hash) {
+    const header = featuredProjects.get(hash);
+    if (!header) return;
     setProjectsOpen(true);
-    if (!kart.classList.contains('open')) kart.click();
-    requestAnimationFrame(() => kart.scrollIntoView({ block: 'start' }));
+    if (!header.classList.contains('open')) header.click();
+    requestAnimationFrame(() => header.scrollIntoView({ block: 'start' }));
   }
-  document.querySelector('a[href="#kart"]').addEventListener('click', openKart);
-  if (location.hash === '#kart') openKart();
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#kart') openKart();
+  document.querySelectorAll('a[href="#kart"], a[href="#sumo"]').forEach(link => {
+    link.addEventListener('click', () => openFeaturedProject(link.hash));
   });
+  openFeaturedProject(location.hash);
+  window.addEventListener('hashchange', () => openFeaturedProject(location.hash));
 
   /* ──────────────────────────────────────────
      4. COMPÉTENCES TECHNIQUES

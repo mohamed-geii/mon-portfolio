@@ -155,10 +155,42 @@
     <div class="projects-toggle reveal" id="mainToggle">
       <div class="toggle-icon">+</div>
       <span class="toggle-label">Tous les projets</span>
-      <span class="toggle-meta">3 SAE & 1 DU</span>
+      <span class="toggle-meta">4 SAÉ &amp; 1 DU</span>
     </div>
 
     <div class="projects-list" id="projectsList">
+
+      <!-- SAÉ : MINI-SUMO EQ31 -->
+      <div class="project-card">
+        <div class="project-header" id="sumo" data-project="p5">
+          <span class="project-num">S3</span>
+          <span class="project-name">SAÉ · Robot mini-sumo EQ31</span>
+          <span class="project-tag">ROBOTIQUE · PCB</span>
+          <span class="project-arrow">›</span>
+        </div>
+        <div class="project-body" id="p5">
+          <div class="project-content">
+            <div class="project-desc-block">
+              <p class="project-desc"><strong>BUT2 GEII, parcours Électronique et Systèmes Embarqués · Projet d’équipe.</strong>
+                Nous avons conçu et réalisé un mini-robot autonome pour une épreuve de sumo robotique. Le projet relie une carte électronique conçue sous KiCad, des capteurs de proximité et de sol, et un programme embarqué sur ATmega328P.</p>
+              <p class="project-desc"><strong>Ma contribution :</strong> j’ai travaillé sur l’intégration des capteurs dans le programme Arduino et sur les essais de déplacement. Lors des essais sur le terrain, la détection de proximité pouvait prendre le dessus alors que le robot arrivait au bord. J’ai repris la logique pour donner la priorité à la bordure, puis testé la correction sur l’aire de jeu. Le robot a évité la sortie lors de ces essais.</p>
+            </div>
+
+            <div class="project-meta">
+              <div class="project-details">
+                <button type="button" class="detail-block" data-info="L’équipe a documenté la carte sous KiCad, des schémas électriques aux plans de fabrication. La carte regroupe l’alimentation, le microcontrôleur, les entrées capteurs et la commande des moteurs." data-info-title="Carte électronique" aria-haspopup="dialog"><span class="detail-label">Électronique</span><span class="detail-val">Carte conçue sous KiCad</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Les capteurs de distance donnent une information de proximité. Des capteurs optiques de sol détectent la différence entre le terrain sombre et la bordure claire." data-info-title="Acquisition de mesures" aria-haspopup="dialog"><span class="detail-label">Acquisition</span><span class="detail-val">Distance et bordure</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Les essais séparaient la lecture des capteurs, le mouvement des roues et le comportement à proximité de la bordure. Cette démarche a aidé à distinguer un problème de logique d’un problème de mesure ou de motorisation." data-info-title="Mise au point sur le terrain" aria-haspopup="dialog"><span class="detail-label">Validation</span><span class="detail-val">Essais par étapes</span><span class="detail-open" aria-hidden="true">+</span></button>
+              </div>
+              <div class="tech-chips">
+                <button type="button" class="chip" data-info="Le microcontrôleur lit les capteurs, prend les décisions logicielles et envoie les commandes aux deux roues." data-info-title="ATmega328P / Arduino" aria-haspopup="dialog">ATmega328P / Arduino<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Deux capteurs à temps de vol mesurent une distance numériquement. Un capteur Sharp fournit une tension analogique, caractérisée par des mesures à plusieurs distances." data-info-title="Capteurs ToF et Sharp" aria-haspopup="dialog">ToF / Sharp<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Le CNY70 mesure la lumière infrarouge réfléchie par le sol, ce qui aide à distinguer la surface sombre de la bordure claire." data-info-title="Capteurs de sol CNY70" aria-haspopup="dialog">CNY70<span aria-hidden="true"> +</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- ═══ P1 : RAFALE ═══ -->
       <div class="project-card">
