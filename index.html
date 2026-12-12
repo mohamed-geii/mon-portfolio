@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio — etudiant</title>
+  <title>Mohamed Sarr | Portfolio · Électronique et systèmes embarqués</title>
+  <meta name="description" content="Mohamed Sarr, étudiant en BUT2 GEII, parcours Électronique et systèmes embarqués à l’IUT de Bordeaux. Recherche un stage de 10 à 12 semaines dès début avril 2027.">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -12,7 +13,7 @@
 <body>
 
 <!-- LIGHTBOX -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+<div id="lightbox" inert aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
   <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
   <div class="lb-inner">
     <div class="lb-img-wrap">
@@ -32,8 +33,8 @@
   <ul class="nav-links">
     <li><a href="#apropos">À propos</a></li>
     <li><a href="#projets">Projets</a></li>
-    <li><a href="#techniques">Compétences-techniques</a></li>
-    <li><a href="#transversales">Compétences-transversales</a></li>
+    <li><a href="#techniques">Compétences</a></li>
+    <li><a href="#transversales">Transversales</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -43,15 +44,17 @@
   <!-- HERO -->
   <section id="hero">
   <div class="hero-text">
-    <p class="hero-tag">// Étudiant en GEII— IUT de Bordeaux</p>
-    <h1 class="hero-name">Mohamed<br><span>SARR</span></h1>
-    <p class="hero-title">
-      Spécialité <b>Génie Électrique &amp; Informatique Industrielle</b><br>
-      Electronique · Systèmes embarqués · Énergie · Automatisme
-    </p>
+    <p class="hero-tag">BUT2 GEII · IUT de Bordeaux</p>
+    <h1 class="hero-name">Mohamed<br><span>Sarr</span></h1>
+    <p class="hero-title"><b>Électronique et systèmes embarqués</b></p>
+    <div class="hero-stage">
+      <p class="hero-stage-label">Recherche de stage</p>
+      <p class="hero-stage-date">10 à 12 semaines dès début avril 2027</p>
+      <p class="hero-stage-focus">Conception PCB · Programmation STM32 · Mesures et validation électronique</p>
+    </div>
     <div class="hero-bar">
-      <a href="#projets" class="btn solid">Voir les projets</a>
-      <a href="#techniques" class="btn">Compétences</a>
+      <a href="#kart" class="btn solid">Voir un projet</a>
+      <a href="#contact" class="btn">Me contacter</a>
     </div>
   </div>
 
@@ -69,19 +72,13 @@
   </div>
 
   <div class="about-bio reveal">
-   
-    <p>
-  Passionné par l’électronique, les systèmes embarqués et l’intelligence artificielle,
-  je poursuis actuellement un <strong>BUT Génie Électrique &amp; Informatique Industrielle</strong>
-  à l’IUT de Bordeaux.
 
-  Après l’obtention d’un Bac Scientifique mention Bien, puis deux années de classe préparatoire
-  scientifique (PCSI puis PC), j’ai choisi de me spécialiser dans la conception de systèmes
-  intelligents mêlant électronique, programmation et automatisation.
-
-  Mon objectif est de développer des solutions innovantes à l’interface entre
-  matériel et logiciel.
-</p>
+    <p>Je suis en <strong>BUT2 GEII, parcours Électronique et systèmes embarqués</strong>,
+      à l’IUT de Bordeaux–Gradignan, après deux années de classe préparatoire (PCSI puis PC).</p>
+    <p>J’aime passer du schéma au code, puis vérifier le résultat au banc. J’ai travaillé en équipe
+      sur un kart miniature à commande infrarouge et utilisé STM32 en TP pour le traitement audio.
+      En parallèle, je conçois sous KiCad une carte de commande moteur à base de STM32 ;
+      ce projet personnel est en cours.</p>
   </div>
 
   <div class="reveal">
@@ -90,14 +87,17 @@
       <div class="timeline-step active">
         <div class="t-dot"></div>
         <div class="t-content">
-           <div class="t-year">2026 → 2027</div>
-          <div class="t-title">BUT GEII 2ème année</div>
-          <div class="t-sub">IUT de Bordeaux · Électronique &amp; Systémes embarquès</div>
+          <div class="t-year">2026 → 2027</div>
+          <div class="t-title">BUT GEII · 2e année</div>
+          <div class="t-sub">IUT de Bordeaux · Électronique et systèmes embarqués</div>
         </div>
-        
+      </div>
+      <div class="timeline-step">
+        <div class="t-dot"></div>
+        <div class="t-content">
           <div class="t-year">2025 → 2026</div>
-          <div class="t-title">BUT GEII 1ère année</div>
-          <div class="t-sub">IUT de Bordeaux · Électronique &amp; Informatique Industrielle</div>
+          <div class="t-title">BUT GEII · 1re année</div>
+          <div class="t-sub">IUT de Bordeaux · Tronc commun</div>
         </div>
       </div>
       <div class="timeline-step">
@@ -121,22 +121,24 @@
   <div class="reveal">
     <span class="timeline-label">// Centres d'intérêt</span>
     <div class="passions-grid">
-      <div class="passion-card">
-        <div class="passion-icon">⚡</div>
-        <div class="passion-name">Électronique</div>
-        <div class="passion-desc">Analogique, numérique, PCB, capteurs — concevoir des circuits qui prennent vie.</div>
-      </div>
-      <div class="passion-card">
-        <div class="passion-icon">🤖</div>
-        <div class="passion-name">Systèmes embarqués</div>
-        <div class="passion-desc">Arduino, STM32, C/C++ — programmer des microcontrôleurs pour piloter le monde réel.</div>
-      </div>
-      <div class="passion-card">
-        <div class="passion-icon">🧠</div>
-        <div class="passion-name">Intelligence Artificielle</div>
-        <div class="passion-desc">Informatique embarquée
-Microcontrôleurs, communication matériel-logiciel , algorithmes d'optimisation ,contrôle temps réel.</div>
-      </div>
+      <button type="button" class="passion-card" data-info="Dans le thermomètre de bain, le signal du capteur est comparé à deux seuils pour choisir la LED à allumer. Je conçois aussi une carte de commande moteur sous KiCad ; ce projet personnel est en cours." data-info-title="Électronique" aria-haspopup="dialog">
+        <span class="passion-icon" aria-hidden="true">⚡</span>
+        <span class="passion-name">Électronique</span>
+        <span class="passion-desc">Capteurs, circuits analogiques et conception PCB.</span>
+        <span class="passion-open" aria-hidden="true">En savoir plus <span>+</span></span>
+      </button>
+      <button type="button" class="passion-card" data-info="En TP sur STM32, j’ai travaillé sur un effet d’écho audio : le signal est échantillonné, conservé dans un tampon puis utilisé avec un retard réglable. Sur le kart, notre équipe a utilisé un ATmega328P pour interpréter les commandes infrarouges." data-info-title="Systèmes embarqués" aria-haspopup="dialog">
+        <span class="passion-icon" aria-hidden="true">🤖</span>
+        <span class="passion-name">Systèmes embarqués</span>
+        <span class="passion-desc">Arduino, STM32 et programmation en C/C++.</span>
+        <span class="passion-open" aria-hidden="true">En savoir plus <span>+</span></span>
+      </button>
+      <button type="button" class="passion-card" data-info="Je m’intéresse à l’IA embarquée, notamment à la manière de traiter des données de capteurs sur un appareil aux ressources limitées. C’est une piste d’apprentissage, pas un projet déjà réalisé." data-info-title="Intelligence artificielle" aria-haspopup="dialog">
+        <span class="passion-icon" aria-hidden="true">🧠</span>
+        <span class="passion-name">Intelligence artificielle</span>
+        <span class="passion-desc">Un centre d’intérêt que j’explore.</span>
+        <span class="passion-open" aria-hidden="true">En savoir plus <span>+</span></span>
+      </button>
     </div>
   </div>
 
@@ -146,7 +148,7 @@ Microcontrôleurs, communication matériel-logiciel , algorithmes d'optimisation
   <section id="projets">
     <div class="section-header reveal">
       <span class="section-num">01</span>
-      <h2 class="section-title">Projets Académiques(SAE) &amp; Double formation(DU)</h2>
+      <h2 class="section-title">Projets académiques et DU Énergie</h2>
       <div class="section-line"></div>
     </div>
 
@@ -208,13 +210,13 @@ Microcontrôleurs, communication matériel-logiciel , algorithmes d'optimisation
             <div class="project-meta">
 
               <div class="project-details">
-                <div class="detail-block"><div class="detail-label">Fonction</div><div class="detail-val">Effets sonores et lumineux synchronisés</div></div>
-                <div class="detail-block"><div class="detail-label">Électronique</div><div class="detail-val">Oscillateurs et comparateurs de tension</div></div>
-                <div class="detail-block"><div class="detail-label">Commande</div><div class="detail-val">Génération de signaux électroniques</div></div>
+                <button type="button" class="detail-block" data-info="Les signaux électroniques commandent les effets sonores et les clignotements lumineux du planeur miniature." data-info-title="Fonction" aria-haspopup="dialog"><span class="detail-label">Fonction</span><span class="detail-val">Effets sonores et lumineux synchronisés</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Les oscillateurs créent des signaux périodiques ; les comparateurs déclenchent un changement d’état quand un seuil est franchi." data-info-title="Électronique" aria-haspopup="dialog"><span class="detail-label">Électronique</span><span class="detail-val">Oscillateurs et comparateurs de tension</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Le circuit produit les signaux nécessaires aux effets, sans commande numérique embarquée." data-info-title="Commande" aria-haspopup="dialog"><span class="detail-label">Commande</span><span class="detail-val">Génération de signaux électroniques</span><span class="detail-open" aria-hidden="true">+</span></button>
               </div>
                           <div class="tech-chips">
-                <span class="chip">Électronique analogique</span><span class="chip">Oscillateurs</span>
-                <span class="chip">Comparateurs</span><span class="chip">Câblage</span><span class="chip">Validation</span>
+                <button type="button" class="chip" data-info="Les composants analogiques servent à produire les signaux et à détecter les niveaux de tension." data-info-title="Électronique analogique" aria-haspopup="dialog">Électronique analogique<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Un oscillateur crée un signal répétitif. Ici, ces signaux servent aux effets lumineux et sonores." data-info-title="Oscillateurs" aria-haspopup="dialog">Oscillateurs<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Un comparateur change d’état quand la tension d’entrée franchit sa tension de référence." data-info-title="Comparateurs" aria-haspopup="dialog">Comparateurs<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le câblage relie les blocs de génération de signal, d’éclairage et de son." data-info-title="Câblage" aria-haspopup="dialog">Câblage<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le contrôle fonctionnel consiste à vérifier que les effets lumineux et sonores attendus sont bien produits." data-info-title="Validation" aria-haspopup="dialog">Validation<span aria-hidden="true"> +</span></button>
               </div>
               
             </div>
@@ -271,13 +273,13 @@ J’ai travaillé sur l’acquisition de données analogiques, le traitement des
 
             <div class="project-meta">
               <div class="project-details">
-                <div class="detail-block"><div class="detail-label">Capteur</div><div class="detail-val">Thermistance NTC / DS18B20</div></div>
-                <div class="detail-block"><div class="detail-label">Indications Visuelles</div><div class="detail-val">LED Rouge/Verte/Bleue</div></div>
-                <div class="detail-block"><div class="detail-label">Fonction</div><div class="detail-val">Détection de seuils de température</div></div>
+                <button type="button" class="detail-block" data-info="Une thermistance NTC change de résistance avec la température. Le DS18B20 fournit une mesure numérique." data-info-title="Capteur" aria-haspopup="dialog"><span class="detail-label">Capteur</span><span class="detail-val">Thermistance NTC / DS18B20</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Le bleu indique une eau trop froide, le vert la plage prévue, et le rouge une eau trop chaude." data-info-title="Indications Visuelles" aria-haspopup="dialog"><span class="detail-label">Indications Visuelles</span><span class="detail-val">LED Rouge/Verte/Bleue</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Deux seuils délimitent trois états : froid, dans la plage, et chaud." data-info-title="Fonction" aria-haspopup="dialog"><span class="detail-label">Fonction</span><span class="detail-val">Détection de seuils de température</span><span class="detail-open" aria-hidden="true">+</span></button>
               </div>
               <div class="tech-chips">
-                <span class="chip">PCB</span><span class="chip">Capteur thermique</span>
-                <span class="chip">Traitement du signal</span><span class="chip">Électronique analogique</span><span class="chip">Tests & validation</span>
+                <button type="button" class="chip" data-info="Le circuit imprimé regroupe les composants de mesure, de comparaison et d’indication." data-info-title="PCB" aria-haspopup="dialog">PCB<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le capteur convertit la température de l’eau en une information électrique utilisable." data-info-title="Capteur thermique" aria-haspopup="dialog">Capteur thermique<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Le signal du capteur est comparé à deux seuils pour déterminer l’état de l’eau." data-info-title="Traitement du signal" aria-haspopup="dialog">Traitement du signal<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Les comparateurs analogiques sélectionnent l’indication à partir de la tension mesurée et des seuils." data-info-title="Électronique analogique" aria-haspopup="dialog">Électronique analogique<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Pour vérifier les seuils, on observe le changement de couleur près de chaque limite de température." data-info-title="Tests &amp; validation" aria-haspopup="dialog">Tests & validation<span aria-hidden="true"> +</span></button>
               </div>
             </div>
           </div>
@@ -286,10 +288,10 @@ J’ai travaillé sur l’acquisition de données analogiques, le traitement des
 
       <!-- ═══ P3 : KART ═══ -->
       <div class="project-card">
-        <div class="project-header" data-project="p3">
+        <div class="project-header" id="kart" data-project="p3">
           <span class="project-num">03</span>
-          <span class="project-name">SAE-Kart à hélice</span>
-          <span class="project-tag">ÉNERGIE · CONTRÔLE</span>
+          <span class="project-name">SAÉ · Kart à hélice</span>
+          <span class="project-tag">EMBARQUÉ · PCB</span>
           <span class="project-arrow">›</span>
         </div>
         <div class="project-body" id="p3">
@@ -305,43 +307,40 @@ J’ai travaillé sur l’acquisition de données analogiques, le traitement des
             </div>
 
             <div class="project-desc-block">
-              <p class="project-desc">
-                <p class="project-desc">
-J’ai participé au développement d’un kart miniature télécommandé utilisant une communication infrarouge basée sur le protocole NEC. Le système comprenait un émetteur avec commandes utilisateur (puissance moteur, direction et klaxon) ainsi qu’un récepteur pilotant un moteur brushless et un servomoteur.
-
-Ce projet m’a permis de travailler sur l’électronique embarquée, la programmation Arduino en C/C++, la génération de signaux PWM et la communication infrarouge. J’ai également participé à la conception électronique, au dimensionnement des composants et aux tests de validation du système.
-</p>
-              </p>
+              <p class="project-desc">En équipe, nous avons réalisé un kart miniature télécommandé par infrarouge (protocole NEC).
+                Un microcontrôleur ATmega328P interprète les commandes et pilote le moteur brushless et le servomoteur.</p>
+              <p class="project-desc">J’ai contribué au volet énergie et à la documentation du traitement et des essais.
+                La galerie montre les schémas de l’émetteur et du récepteur ainsi que le PCB de l’émetteur.</p>
             </div>
 
             <div class="gallery-section">
               <div class="gallery-label">Album — Conception &amp; Réalisation</div>
               <div class="gallery-grid">
 
-                <div class="gallery-thumb" data-src="images/Schema emetteur.png" data-caption="Schèma électrique émetteur">
-                  <img src="images/Schema emetteur.png" alt="Kart — ESC" onerror="this.closest('.gallery-thumb').style.display='none'">
+                <div class="gallery-thumb" data-src="images/Schema emetteur.png" data-caption="Schéma électrique de l’émetteur">
+                  <img src="images/Schema emetteur.png" alt="Schéma électrique de l’émetteur" onerror="this.closest('.gallery-thumb').style.display='none'">
                   <div class="thumb-overlay"><span class="zoom-icon">⊕</span></div>
                   <span class="thumb-num">03</span>
                 </div>
 
-                <div class="gallery-thumb" data-src="images/Schema ARES emetteur.png" data-caption="Schèma ARES émetteur">
-                  <img src="images/Schema ARES emetteur.png" alt="Kart — Châssis" onerror="this.closest('.gallery-thumb').style.display='none'">
+                <div class="gallery-thumb" data-src="images/Schema ARES emetteur.png" data-caption="Routage ARES de l’émetteur">
+                  <img src="images/Schema ARES emetteur.png" alt="Routage ARES de l’émetteur" onerror="this.closest('.gallery-thumb').style.display='none'">
                   <div class="thumb-overlay"><span class="zoom-icon">⊕</span></div>
                   <span class="thumb-num">01</span>
                 </div>
-                <div class="gallery-thumb" data-src="images/emett.png" data-caption="PCB">
-                  <img src="images/emett.png" alt="Kart — Moteur" onerror="this.closest('.gallery-thumb').style.display='none'">
+                <div class="gallery-thumb" data-src="images/emett.png" data-caption="PCB de l’émetteur">
+                  <img src="images/emett.png" alt="PCB de l’émetteur" onerror="this.closest('.gallery-thumb').style.display='none'">
                   <div class="thumb-overlay"><span class="zoom-icon">⊕</span></div>
                   <span class="thumb-num">02</span>
                 </div>
                 
-                <div class="gallery-thumb" data-src="images/Schema ISIS recepteur.png" data-caption="Schèma ISIS récépteur">
-                  <img src="images/Schema ISIS recepteur.png" alt="Kart — Batterie" onerror="this.closest('.gallery-thumb').style.display='none'">
+                <div class="gallery-thumb" data-src="images/Schema ISIS recepteur.png" data-caption="Schéma ISIS du récepteur">
+                  <img src="images/Schema ISIS recepteur.png" alt="Schéma ISIS du récepteur" onerror="this.closest('.gallery-thumb').style.display='none'">
                   <div class="thumb-overlay"><span class="zoom-icon">⊕</span></div>
                   <span class="thumb-num">04</span>
                 </div>
-                <div class="gallery-thumb" data-src="images/Schema ARES Recepteur.png" data-caption="Schèma ARES récepteur">
-                  <img src="images/Schema ARES Recepteur.png" alt="Kart — Tests" onerror="this.closest('.gallery-thumb').style.display='none'">
+                <div class="gallery-thumb" data-src="images/Schema ARES Recepteur.png" data-caption="Routage ARES du récepteur">
+                  <img src="images/Schema ARES Recepteur.png" alt="Routage ARES du récepteur" onerror="this.closest('.gallery-thumb').style.display='none'">
                   <div class="thumb-overlay"><span class="zoom-icon">⊕</span></div>
                   <span class="thumb-num">05</span>
                 </div>
@@ -350,13 +349,13 @@ Ce projet m’a permis de travailler sur l’électronique embarquée, la progra
 
             <div class="project-meta">
               <div class="project-details">
-                <div class="detail-block"><div class="detail-label">Propulsion</div><div class="detail-val">Moteur brushless + hélice</div></div>
-                <div class="detail-block"><div class="detail-label">Alimentation</div><div class="detail-val">Pack LiPo 2S +ESC</div></div>
-                <div class="detail-block"><div class="detail-label">Communication</div><div class="detail-val">infrarouge NEC</div></div>
+                <button type="button" class="detail-block" data-info="L’hélice est entraînée par un moteur brushless. Un variateur électronique, ou ESC, commande le moteur." data-info-title="Propulsion" aria-haspopup="dialog"><span class="detail-label">Propulsion</span><span class="detail-val">Moteur brushless + hélice</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Le pack LiPo à deux cellules alimente le montage. L’ESC commande le moteur et son BEC fournit une alimentation régulée au circuit." data-info-title="Alimentation" aria-haspopup="dialog"><span class="detail-label">Alimentation</span><span class="detail-val">Pack LiPo 2S +ESC</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="L’émetteur envoie des trames infrarouges NEC contenant les commandes ; le récepteur les décode." data-info-title="Communication" aria-haspopup="dialog"><span class="detail-label">Communication</span><span class="detail-val">infrarouge NEC</span><span class="detail-open" aria-hidden="true">+</span></button>
               </div>
               <div class="tech-chips">
-                <span class="chip">Brushless / ESC</span><span class="chip">Arduino</span>
-                <span class="chip">PWM</span><span class="chip">IR NEC</span><span class="chip">Servomoteur</span>
+                <button type="button" class="chip" data-info="L’ESC adapte la commande envoyée au moteur brushless à la consigne de vitesse reçue." data-info-title="Brushless / ESC" aria-haspopup="dialog">Brushless / ESC<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="L’ATmega328P, programmé en C/C++ dans l’environnement Arduino, traite les commandes infrarouges." data-info-title="Arduino" aria-haspopup="dialog">Arduino<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Une commande impulsionnelle transmet les consignes au servomoteur et au variateur." data-info-title="PWM" aria-haspopup="dialog">PWM<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le protocole NEC code les commandes par des impulsions infrarouges ; le récepteur restitue les données." data-info-title="IR NEC" aria-haspopup="dialog">IR NEC<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le servomoteur tourne la direction du kart selon la consigne reçue." data-info-title="Servomoteur" aria-haspopup="dialog">Servomoteur<span aria-hidden="true"> +</span></button>
               </div>
             </div>
           </div>
@@ -427,14 +426,14 @@ Ce projet m’a permis de développer des compétences en électronique de puiss
 
             <div class="project-meta">
               <div class="project-details">
-                <div class="detail-block"><div class="detail-label">Algorithme</div><div class="detail-val">MPPT</div></div>
-                <div class="detail-block"><div class="detail-label">Commande de puissance</div><div class="detail-val">PWM via MOSFET</div></div>
-                <div class="detail-block"><div class="detail-label">Source d’énergie</div><div class="detail-val">Panneau PV + capteurs V/I</div></div>
+                <button type="button" class="detail-block" data-info="Le MPPT cherche le point où le panneau peut fournir le plus de puissance dans les conditions d’éclairement du moment." data-info-title="Algorithme" aria-haspopup="dialog"><span class="detail-label">Algorithme</span><span class="detail-val">MPPT</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="L’Arduino règle la puissance envoyée aux résistances chauffantes en pilotant des MOSFET par PWM." data-info-title="Commande de puissance" aria-haspopup="dialog"><span class="detail-label">Commande de puissance</span><span class="detail-val">PWM via MOSFET</span><span class="detail-open" aria-hidden="true">+</span></button>
+                <button type="button" class="detail-block" data-info="Le panneau photovoltaïque fournit l’énergie. La tension et le courant sont mesurés pour calculer la puissance disponible." data-info-title="Source d’énergie" aria-haspopup="dialog"><span class="detail-label">Source d’énergie</span><span class="detail-val">Panneau PV + capteurs V/I</span><span class="detail-open" aria-hidden="true">+</span></button>
               </div>
               <div class="tech-chips">
-                <span class="chip">MPPT</span><span class="chip">Photovoltaïque</span>
-                <span class="chip">Arduino</span><span class="chip"> PWM</span>
-                <span class="chip">MOSFET</span>
+                <button type="button" class="chip" data-info="L’algorithme perturbe la commande puis compare la puissance mesurée pour choisir le sens de la correction suivante." data-info-title="MPPT" aria-haspopup="dialog">MPPT<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le panneau transforme la lumière en électricité pour chauffer l’eau sans utiliser le réseau." data-info-title="Photovoltaïque" aria-haspopup="dialog">Photovoltaïque<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="L’Arduino lit les mesures, suit la température de l’eau et pilote le chauffage." data-info-title="Arduino" aria-haspopup="dialog">Arduino<span aria-hidden="true"> +</span></button><button type="button" class="chip" data-info="Le rapport cyclique du signal PWM ajuste la durée de conduction et donc la puissance moyenne du chauffage." data-info-title="PWM" aria-haspopup="dialog">PWM<span aria-hidden="true"> +</span></button>
+                <button type="button" class="chip" data-info="Les MOSFET jouent le rôle d’interrupteurs électroniques entre l’alimentation et les résistances chauffantes." data-info-title="MOSFET" aria-haspopup="dialog">MOSFET<span aria-hidden="true"> +</span></button>
                 
               </div>
             </div>
@@ -459,20 +458,20 @@ Ce projet m’a permis de développer des compétences en électronique de puiss
     </div>
     <div class="skills-panel" id="techPanel">
       <div class="skills-grid">
-        <div class="skill-item"><div class="skill-name">Électronique analogique(capteurs, filtrage)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Électronique numérique(MCU, logique numérique, PWM)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Programmation embarquée (C/C++)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Arduino / STM32<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Lecture et exploitation de datasheets électroniques<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Dimensionnement de composants électroniques<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Rédaction de dossiers techniques (Dossier de conception, Dossier de fabrication, Dossier de vérification)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Schémas électriques (ISIS-ARES)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Protocoles (I2C,SPI,RS232-TTL5V / NEC,RC5)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">RÉlectronique de puissance (MOSFET, résistances chauffantes, alimentation)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Systèmes photovoltaïques<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Utilisation d’outils de fabrication numérique (impression 3D, découpe laser)(FABLAB)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"> algorithmes MPPT pour optimisation solaire<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
-        <div class="skill-item"><div class="skill-name">Python(bases)<span class="skill-pct"></span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Électronique analogique (capteurs, filtrage)</div></div>
+        <div class="skill-item"><div class="skill-name">Électronique numérique (MCU, logique numérique, PWM)</div></div>
+        <div class="skill-item"><div class="skill-name">Programmation embarquée (C/C++)</div></div>
+        <div class="skill-item"><div class="skill-name">Arduino / STM32</div></div>
+        <div class="skill-item"><div class="skill-name">Lecture et exploitation de datasheets électroniques</div></div>
+        <div class="skill-item"><div class="skill-name">Dimensionnement de composants électroniques</div></div>
+        <div class="skill-item"><div class="skill-name">Rédaction de dossiers techniques (Dossier de conception, Dossier de fabrication, Dossier de vérification)</div></div>
+        <div class="skill-item"><div class="skill-name">Schémas et routage PCB (KiCad, Proteus ISIS/ARES)</div></div>
+        <div class="skill-item"><div class="skill-name">Protocoles (I2C,SPI,RS232-TTL5V / NEC,RC5)</div></div>
+        <div class="skill-item"><div class="skill-name">Électronique de puissance (MOSFET, résistances chauffantes, alimentation)</div></div>
+        <div class="skill-item"><div class="skill-name">Systèmes photovoltaïques</div></div>
+        <div class="skill-item"><div class="skill-name">Utilisation d’outils de fabrication numérique (impression 3D, découpe laser)(FABLAB)</div></div>
+        <div class="skill-item"><div class="skill-name"> algorithmes MPPT pour optimisation solaire</div></div>
+        <div class="skill-item"><div class="skill-name">Python et acquisition de mesures avec PyVISA</div></div>
         
         
       </div>
@@ -514,25 +513,25 @@ Ce projet m’a permis de développer des compétences en électronique de puiss
   </div>
 
   <div class="contact-grid reveal">
-    <a class="contact-card" href="mailto:MON_EMAIL@gmail.com">
+    <a class="contact-card" href="mailto:mohamedsarr501@gmail.com">
       <div class="contact-icon">✉️</div>
       <div>
         <div class="contact-label">Email</div>
         <div class="contact-value">mohamedsarr501@gmail.com</div>
       </div>
     </a>
-    <a class="contact-card" href="https://linkedin.com/in/mohamed-sarr-67a4a2387" target="_blank">
+    <a class="contact-card" href="https://www.linkedin.com/in/mohamed-sarr-67a4a2387" target="_blank" rel="noopener noreferrer">
       <div class="contact-icon">💼</div>
       <div>
         <div class="contact-label">LinkedIn</div>
         <div class="contact-value">Mohamed SARR</div>
       </div>
     </a>
-    <a class="contact-card" href="https://github.com/mohamed-geii" target="_blank">
+    <a class="contact-card" href="https://github.com/mohamed-geii" target="_blank" rel="noopener noreferrer">
       <div class="contact-icon">🐙</div>
       <div>
         <div class="contact-label">GitHub</div>
-        <div class="contact-value">MON_GITHUB</div>
+        <div class="contact-value">mohamed-geii</div>
       </div>
     </a>
   </div>
@@ -542,9 +541,19 @@ Ce projet m’a permis de développer des compétences en électronique de puiss
 </main>
 
 <footer>
-  <p>// Portfolio — Génie Électrique &amp; Informatique Industrielle &nbsp;·&nbsp; 2025–2026</p>
+  <p>// Portfolio — Génie Électrique &amp; Informatique Industrielle &nbsp;·&nbsp; 2026–2027</p>
 </footer>
 
+<dialog id="infoDialog" class="info-dialog" aria-labelledby="infoTitle" aria-describedby="infoText">
+  <div class="info-content">
+    <p class="info-context" id="infoContext"></p>
+    <h2 id="infoTitle"></h2>
+    <p id="infoText"></p>
+    <form method="dialog">
+      <button type="submit" class="btn" autofocus>Fermer</button>
+    </form>
+  </div>
+</dialog>
 <script src="script.js"></script>
 
 </body>

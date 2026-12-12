@@ -26,19 +26,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainToggle   = document.getElementById('mainToggle');
   const projectsList = document.getElementById('projectsList');
 
-  mainToggle.addEventListener('click', () => {
-    const isOpen = projectsList.classList.contains('open');
-    mainToggle.classList.toggle('open', !isOpen);
-    projectsList.classList.toggle('open', !isOpen);
-    mainToggle.querySelector('.toggle-icon').textContent = isOpen ? '+' : '×';
-    if (isOpen) closeAllProjects();
-  });
+  function setProjectsOpen(open) {
+    mainToggle.classList.toggle('open', open);
+    mainToggle.setAttribute('aria-expanded', String(open));
+    projectsList.classList.toggle('open', open);
+    mainToggle.querySelector('.toggle-icon').textContent = open ? '×' : '+';
+    if (!open) closeAllProjects();
+  }
+  mainToggle.setAttribute('aria-controls', 'projectsList');
+  setProjectsOpen(false);
+  mainToggle.addEventListener('click', () => setProjectsOpen(!projectsList.classList.contains('open')));
 
 
   /* ──────────────────────────────────────────
      3. INDIVIDUAL PROJECT TOGGLES (accordion)
   ────────────────────────────────────────── */
   document.querySelectorAll('.project-header').forEach(header => {
+    header.setAttribute('aria-controls', header.dataset.project);
+    header.setAttribute('aria-expanded', 'false');
     header.addEventListener('click', () => {
       const targetId = header.getAttribute('data-project');
       const body     = document.getElementById(targetId);
@@ -48,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isOpen) {
         header.classList.add('open');
+        header.setAttribute('aria-expanded', 'true');
         body.classList.add('open');
         setTimeout(() => header.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
       }
@@ -55,10 +61,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function closeAllProjects() {
-    document.querySelectorAll('.project-header').forEach(h => h.classList.remove('open'));
+    document.querySelectorAll('.project-header').forEach(h => {
+      h.classList.remove('open');
+      h.setAttribute('aria-expanded', 'false');
+    });
     document.querySelectorAll('.project-body').forEach(b => b.classList.remove('open'));
   }
 
+
+  // Ouvrir le projet mis en avant, même lorsque la liste est repliée.
+  const kart = document.getElementById('kart');
+  function openKart() {
+    setProjectsOpen(true);
+    if (!kart.classList.contains('open')) kart.click();
+    requestAnimationFrame(() => kart.scrollIntoView({ block: 'start' }));
+  }
+  document.querySelector('a[href="#kart"]').addEventListener('click', openKart);
+  if (location.hash === '#kart') openKart();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#kart') openKart();
+  });
 
   /* ──────────────────────────────────────────
      4. COMPÉTENCES TECHNIQUES
@@ -118,6 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
     currentIndex = allThumbs.indexOf(thumb);
     showSlide(currentIndex);
     lightbox.classList.add('active');
+    lightbox.inert = false;
+    lightbox.removeAttribute('aria-hidden');
     document.body.style.overflow = 'hidden';
     lbImg.focus();
   }
@@ -125,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Close lightbox
   function closeLightbox() {
     lightbox.classList.remove('active');
+    lightbox.inert = true;
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -211,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
   glow.style.cssText = `
     position: fixed; width: 380px; height: 380px; border-radius: 50%;
     pointer-events: none; z-index: 0;
-    background: radial-gradient(circle, rgba(0,180,255,0.07) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(160,189,227,0.04) 0%, transparent 70%);
     transform: translate(-50%, -50%);
     transition: left 0.1s ease, top 0.1s ease;
   `;
@@ -224,21 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ──────────────────────────────────────────
-     9. TYPING EFFECT on hero tag
-  ────────────────────────────────────────── */
-  const heroTag = document.querySelector('.hero-tag');
-  if (heroTag) {
-    const text = heroTag.textContent.trim();
-    heroTag.textContent = '';
-    let i = 0;
-    const type = () => {
-      if (i < text.length) { heroTag.textContent += text[i++]; setTimeout(type, 36); }
-    };
-    setTimeout(type, 300);
-  }
-
-
-  /* ──────────────────────────────────────────
     10. KEYBOARD ACCESSIBILITY for toggles
   ────────────────────────────────────────── */
   document.querySelectorAll('.projects-toggle, .project-header, .skills-toggle').forEach(el => {
@@ -248,5 +259,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
     });
   });
+
+  // Les fiches s’ouvrent au clic, au toucher et au clavier.
+  const infoDialog = document.getElementById('infoDialog');
+  let infoTrigger;
+  document.querySelectorAll('button[data-info]').forEach(button => {
+    button.addEventListener('click', () => {
+      infoTrigger = button;
+      document.getElementById('infoTitle').textContent = button.dataset.infoTitle;
+      document.getElementById('infoText').textContent = button.dataset.info;
+      document.getElementById('infoContext').textContent =
+        button.closest('.project-card')?.querySelector('.project-name')?.textContent.trim()
+        || 'Centres d’intérêt';
+      infoDialog.showModal();
+    });
+  });
+  let clickedBackdrop = false;
+  infoDialog.addEventListener('pointerdown', event => { clickedBackdrop = event.target === infoDialog; });
+  infoDialog.addEventListener('click', event => {
+    if (clickedBackdrop && event.target === infoDialog) infoDialog.close();
+    clickedBackdrop = false;
+  });
+  infoDialog.addEventListener('close', () => infoTrigger?.focus({ preventScroll: true }));
 
 });
